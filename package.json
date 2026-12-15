@@ -1,21 +1,25 @@
 {
   "name": "hylian-palette",
-  "displayName": "Hylian Palette — Every Mainline Zelda Game",
-  "description": "Created for the 40th anniversary of The Legend of Zelda (1986–2026) — scientifically tuned Light and Dark themes for all 18 mainline games (36 themes) for VS Code and Positron, crafted in OKLCH with 100% WCAG AA contrast, APCA hierarchy, and CVD resilience.",
-  "version": "1.1.0",
+  "displayName": "Hylian Palette — Unofficial Fan Themes",
+  "description": "Unofficial fan-made 40th anniversary tribute (1986–2026) — 36 OKLCH-tuned Light & Dark themes for all 18 mainline Zelda games in VS Code & Positron (WCAG 2.1 AA, OKLab |ΔL|, CIEDE2000, colorblind safety). Not affiliated with Nintendo.",
+  "version": "1.1.1",
   "publisher": "idesofmerge",
   "license": "MIT",
   "icon": "icon.png",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
   "galleryBanner": {
     "color": "#16102B",
     "theme": "dark"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/idesofmerge/hylian-palette.git"
+    "url": "https://github.com/IDEsOfMerge/hylian-palette.git"
   },
   "bugs": {
-    "url": "https://github.com/idesofmerge/hylian-palette/issues"
+    "url": "https://github.com/IDEsOfMerge/hylian-palette/issues"
   },
   "homepage": "https://idesofmerge.github.io/hylian-palette/",
   "engines": {
@@ -57,10 +61,11 @@
     "build": "node scripts/generate-themes.js && node scripts/generate-explorer.js",
     "themes": "node scripts/generate-themes.js",
     "explorer": "node scripts/generate-explorer.js",
+    "export-data": "node scripts/export-color-data.js",
     "swatches": "node scripts/generate-swatches.js",
     "validate": "node scripts/validate.js",
     "test": "node --test test/*.test.js",
-    "package": "npx --yes @vscode/vsce package"
+    "package": "npx --yes @vscode/vsce@4.1.1 package"
   },
   "contributes": {
     "themes": [
@@ -344,7 +349,7 @@
           {
             "id": "colorScience",
             "title": "Launch the Interactive Palette & Colorimetry Explorer",
-            "description": "Inspect OKLCH coordinates, WCAG 2.1 + APCA contrast, OKLab chromaticity polygons, and real-time protanopia/deuteranopia/tritanopia simulations across all 36 themes — and live-sync any theme straight into your editor.\n[Open Interactive Explorer](command:hylianPalette.openExplorer)",
+            "description": "Inspect OKLCH coordinates, WCAG 2.1 + OKLab |ΔL| contrast, OKLab chromaticity polygons, and real-time protanopia/deuteranopia/tritanopia simulations across all 36 themes — and live-sync any theme straight into your editor.\n[Open Interactive Explorer](command:hylianPalette.openExplorer)",
             "media": {
               "markdown": "assets/walkthrough/color-science.md"
             },

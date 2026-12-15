@@ -166,16 +166,25 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def render_mini_triforce(cx: float, cy: float, size: float, fill: str) -> str:
-    """Crisp 3-triangle Triforce centered around (cx, cy)."""
-    h = size * 0.866
-    top = f"{cx:.1f},{cy - h:.1f} {cx - size/2:.1f},{cy:.1f} {cx + size/2:.1f},{cy:.1f}"
-    bl = f"{cx - size/2:.1f},{cy:.1f} {cx - size:.1f},{cy + h:.1f} {cx:.1f},{cy + h:.1f}"
-    br = f"{cx + size/2:.1f},{cy:.1f} {cx:.1f},{cy + h:.1f} {cx + size:.1f},{cy + h:.1f}"
+def render_mini_prism(cx: float, cy: float, size: float, fill: str) -> str:
+    """Crisp faceted geometric diamond/crystal marker centered around (cx, cy)."""
+    hw = size * 0.78
+    hh = size * 1.15
+    sh = size * 0.50
+    iw = hw * 0.46
+    ih = hh * 0.48
+    outer = (
+        f"{cx:.1f},{cy - hh:.1f} {cx + hw:.1f},{cy - sh:.1f} "
+        f"{cx + hw:.1f},{cy + sh:.1f} {cx:.1f},{cy + hh:.1f} "
+        f"{cx - hw:.1f},{cy + sh:.1f} {cx - hw:.1f},{cy - sh:.1f}"
+    )
+    inner = (
+        f"{cx:.1f},{cy - ih:.1f} {cx + iw:.1f},{cy:.1f} "
+        f"{cx:.1f},{cy + ih:.1f} {cx - iw:.1f},{cy:.1f}"
+    )
     return (
-        f'    <polygon points="{top}" fill="{fill}"/>\n'
-        f'    <polygon points="{bl}" fill="{fill}"/>\n'
-        f'    <polygon points="{br}" fill="{fill}"/>'
+        f'    <polygon points="{outer}" fill="{fill}"/>\n'
+        f'    <polygon points="{inner}" fill="#FFFFFF" fill-opacity="0.38"/>'
     )
 
 
@@ -248,9 +257,9 @@ def build_release_timeline_svg(mode: str, swatches: dict) -> str:
                 f'stroke="{t["surface"]}" stroke-width="1.6"/>'
             )
 
-    # 2026 40th Anniversary Triforce milestone on right end of spine
+    # 2026 40th Anniversary crystal milestone on right end of spine
     x2026 = year_x(2026)
-    ruler_parts.append(render_mini_triforce(x2026, spine_y - 0.5, 6.2, acc["gold"]["fg"]))
+    ruler_parts.append(render_mini_prism(x2026, spine_y, 6.2, acc["gold"]["fg"]))
 
     # --- Era Cards Helper ---
     def render_game_row(x0: float, w: float, y: float, full_game: str, display_name: str, yr: int, plat: str, era_fg: str) -> str:
@@ -357,7 +366,7 @@ def build_release_timeline_svg(mode: str, swatches: dict) -> str:
     cards_parts.append(
         f'  <rect x="{mid_x + 12:.1f}" y="{anniv_y - 4:.1f}" width="{half_w - 24:.1f}" height="24" rx="5" '
         f'fill="{a_gold["bg"]}" stroke="{a_gold["bd"]}" stroke-width="1"/>\n'
-        + render_mini_triforce(mid_x + 25.0, anniv_y + 8.0, 4.4, a_gold["fg"])
+        + render_mini_prism(mid_x + 25.0, anniv_y + 8.0, 5.2, a_gold["fg"])
         + "\n"
         f'  <text x="{mid_x + 37:.1f}" y="{anniv_y + 11.5:.1f}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{a_gold["fg"]}">2026</text>\n'
         f'  <text x="{mid_x + 71:.1f}" y="{anniv_y + 11.5:.1f}" font-family="{FONT_SANS}" font-size="10.5" font-weight="600" fill="{t["text"]}">40th Anniversary Tribute</text>\n'
@@ -467,7 +476,7 @@ def build_pipeline_svg(mode: str) -> str:
   <text x="{val_x + val_w - 42:.1f}" y="{val_y + 17.5:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" font-weight="700" letter-spacing="0.5" fill="{a_val["fg"]}">AUDIT GATE</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 33:.1f}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">scripts/validate.js</text>
   <line x1="{val_x + 13:.1f}" y1="{val_y + 42:.1f}" x2="{val_x + val_w - 12:.1f}" y2="{val_y + 42:.1f}" stroke="{t["border_soft"]}" stroke-width="1"/>
-  <text x="{val_x + 13:.1f}" y="{val_y + 58:.1f}" font-family="{FONT_SANS}" font-size="10.0" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 720/720 WCAG AA + APCA</text>
+  <text x="{val_x + 13:.1f}" y="{val_y + 58:.1f}" font-family="{FONT_SANS}" font-size="10.0" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 720/720 WCAG AA + OKLab |ΔL|</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 74:.1f}" font-family="{FONT_SANS}" font-size="10.0" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> CIEDE2000 + Machado CVD</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 90:.1f}" font-family="{FONT_SANS}" font-size="10.0" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> Zero-CDN Explorer CSP</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 106:.1f}" font-family="{FONT_SANS}" font-size="10.0" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 5,472 verified Positron keys</text>
@@ -571,7 +580,7 @@ def build_pipeline_svg(mode: str) -> str:
 
   <!-- Column 2: Generators & Shared Colorimetry Engine -->
 {box_card(c2_x, 96, c2_w, 76, "generate-themes.js", ["OKLCH perceptual mixing", "& Positron key synthesis"], "sapphire", tag="SCRIPTS")}
-{box_card(c2_x, 202, c2_w, 76, "color-science.js", ["OKLCH · WCAG · APCA", "CIEDE2000 · Machado CVD"], "violet", tag="SHARED")}
+{box_card(c2_x, 202, c2_w, 76, "color-science.js", ["OKLCH · WCAG · OKLab |ΔL|", "CIEDE2000 · Machado CVD"], "violet", tag="SHARED")}
 {box_card(c2_x, 304, c2_w, 76, "generate-explorer.js", ["Zero-CDN self-contained", "interactive HTML bundles"], "teal", tag="SCRIPTS")}
 
   <!-- Column 3: Generated Artifacts -->

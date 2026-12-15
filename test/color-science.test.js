@@ -307,28 +307,28 @@ describe('color-science: contrastRatio (WCAG 2.1)', () => {
   });
 });
 
-describe('color-science: apcaContrast', () => {
-  it('returns positive Lc for dark text on light background and negative Lc for light text on dark background', () => {
-    const darkOnLight = cs.apcaContrast('#17181E', '#EDE9D6');
-    const lightOnDark = cs.apcaContrast('#EDE9D6', '#17181E');
+describe('color-science: oklabDeltaL', () => {
+  it('returns positive ΔL for dark text on light background and negative ΔL for light text on dark background', () => {
+    const darkOnLight = cs.oklabDeltaL('#17181E', '#EDE9D6');
+    const lightOnDark = cs.oklabDeltaL('#EDE9D6', '#17181E');
 
-    assert.ok(darkOnLight > 0, `Expected positive Lc, got ${darkOnLight}`);
-    assert.ok(lightOnDark < 0, `Expected negative Lc, got ${lightOnDark}`);
+    assert.ok(darkOnLight > 0, `Expected positive ΔL, got ${darkOnLight}`);
+    assert.ok(lightOnDark < 0, `Expected negative ΔL, got ${lightOnDark}`);
+    assert.ok(Math.abs(darkOnLight + lightOnDark) < 1e-12, 'Expected exact antisymmetry');
   });
 
   it('returns 0 for identical colors', () => {
     for (const hex of ['#000000', '#444444', '#808080', '#EDE9D6', '#FFFFFF']) {
-      assert.equal(cs.apcaContrast(hex, hex), 0);
+      assert.equal(cs.oklabDeltaL(hex, hex), 0);
     }
   });
 
-  it('produces |Lc| > 100 for pure black and pure white pairs', () => {
-    const blackOnWhite = cs.apcaContrast('#000000', '#FFFFFF');
-    const whiteOnBlack = cs.apcaContrast('#FFFFFF', '#000000');
+  it('produces |ΔL| ≈ 1.0 for pure black and pure white pairs', () => {
+    const blackOnWhite = cs.oklabDeltaL('#000000', '#FFFFFF');
+    const whiteOnBlack = cs.oklabDeltaL('#FFFFFF', '#000000');
 
-    assert.ok(blackOnWhite > 100, `Expected black-on-white Lc > 100, got ${blackOnWhite}`);
-    assert.ok(whiteOnBlack < -100, `Expected white-on-black Lc < -100, got ${whiteOnBlack}`);
-    assert.ok(Math.abs(whiteOnBlack) > 100);
+    assert.ok(Math.abs(blackOnWhite - 1.0) < 1e-3, `Expected black-on-white ΔL ≈ 1.0, got ${blackOnWhite}`);
+    assert.ok(Math.abs(whiteOnBlack + 1.0) < 1e-3, `Expected white-on-black ΔL ≈ -1.0, got ${whiteOnBlack}`);
   });
 });
 
@@ -419,6 +419,7 @@ describe('color-science: auditPalette', () => {
       assert.deepEqual(result.errors, [], `${slug} unexpectedly failed audit: ${result.errors.join('; ')}`);
       assert.deepEqual(result.warnings, [], `${slug} emitted unexpected warnings: ${result.warnings.join('; ')}`);
       assert.ok(result.metrics.fgBg >= (slug === 'linksawakening-dark' ? 5.8 : 7.0));
+      assert.ok(result.metrics.fgDeltaL >= (slug === 'linksawakening-dark' ? 0.45 : 0.62));
       assert.ok(result.metrics.minSyntaxCr >= 4.5);
       assert.equal(result.metrics.severeCvdCount, 0);
     }
@@ -448,8 +449,8 @@ describe('color-science: auditPalette', () => {
       `Expected primary fg/bg contrast error, got: ${result.errors.join(' | ')}`
     );
     assert.ok(
-      result.errors.some((msg) => msg.includes('APCA |Lc|')),
-      `Expected APCA |Lc| error, got: ${result.errors.join(' | ')}`
+      result.errors.some((msg) => msg.includes('OKLab |ΔL|') && msg.includes('< 0.62')),
+      `Expected OKLab |ΔL| error, got: ${result.errors.join(' | ')}`
     );
 
     // Gate 1: fgComment < 4.5 WCAG AA

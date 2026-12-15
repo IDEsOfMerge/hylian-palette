@@ -9,7 +9,7 @@ body:
     attributes:
       value: |
         Thanks for contributing ideas to **Hylian Palette**!
-        Every game ships as a matched **Light & Dark** pair synthesized in **OKLCH** and verified against **WCAG 2.1 AA**, **APCA-W3**, **CIEDE2000**, and **Machado et al. (2009)** CVD gates.
+        Every game ships as a matched **Light & Dark** pair synthesized in **OKLCH** and verified against **WCAG 2.1 AA**, **OKLab `|ΔL|`**, **CIEDE2000**, and **Machado et al. (2009)** CVD gates.
 
   - type: dropdown
     id: request_type

@@ -402,14 +402,17 @@ function buildHtml({ dataset, mdsMeta, target }) {
   const scriptOpen = isWeb ? '<script>' : '<script nonce="{{CSP_NONCE}}">';
   const seoTags = isWeb
     ? `
-  <meta name="description" content="Interactive workbench preview and perceptual colorimetry explorer for Hylian Palette — a 40th anniversary tribute (1986–2026) featuring 36 scientifically tuned Light and Dark VS Code &amp; Positron themes across all 18 mainline Legend of Zelda games." />
+  <link rel="canonical" href="https://idesofmerge.github.io/hylian-palette/" />
+  <meta name="description" content="Interactive workbench preview and perceptual colorimetry explorer for Hylian Palette — an unofficial 40th anniversary fan tribute (1986–2026) featuring 36 scientifically tuned Light and Dark VS Code &amp; Positron themes across all 18 mainline Legend of Zelda games." />
   <meta property="og:title" content="Hylian Palette — Interactive Workbench &amp; Colorimetry Explorer" />
-  <meta property="og:description" content="Explore all 36 OKLCH-calibrated Light and Dark themes for VS Code &amp; Positron across 18 mainline Legend of Zelda games with live R/Python/TypeScript/Quarto syntax previews, interactive CIEDE2000 similarity map, WCAG 2.1 + APCA contrast readouts, and real-time dichromacy simulation." />
+  <meta property="og:description" content="Explore all 36 OKLCH-calibrated Light and Dark themes for VS Code &amp; Positron across 18 mainline Legend of Zelda games with live R/Python/TypeScript/Quarto syntax previews, interactive CIEDE2000 similarity map, WCAG 2.1 + OKLab |ΔL| contrast readouts, and real-time dichromacy simulation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://idesofmerge.github.io/hylian-palette/" />
   <meta property="og:image" content="https://idesofmerge.github.io/hylian-palette/og-preview.png" />
   <meta property="og:image:alt" content="Hylian Palette — 40th Anniversary Tribute (1986–2026) · 18 Mainline Zelda Games · 36 OKLCH Themes for VS Code &amp; Positron" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hylian Palette — Interactive Workbench &amp; Colorimetry Explorer" />
+  <meta name="twitter:description" content="Explore all 36 OKLCH-calibrated Light and Dark themes for VS Code &amp; Positron across 18 mainline Legend of Zelda games with live syntax previews, CIEDE2000 similarity map, WCAG 2.1 + OKLab |ΔL| contrast readouts, and real-time dichromacy simulation." />
   <meta name="twitter:image" content="https://idesofmerge.github.io/hylian-palette/og-preview.png" />
   <link rel="icon" type="image/png" href="icon.png" />`
     : '';
@@ -1826,15 +1829,20 @@ function buildHtml({ dataset, mdsMeta, target }) {
     <header class="topbar">
       <div class="brand">
         <svg class="brand-gem" viewBox="0 0 32 32" aria-hidden="true">
-          <g id="tri-top" fill="#E5AF24">
-            <polygon points="16,1.4 11.5,8.5 20.5,8.5" />
-            <polygon points="11.5,8.5 7,15.6 16,15.6" />
-            <polygon points="20.5,8.5 16,15.6 25,15.6" />
+          <g id="prism-top" fill="#E5AF24">
+            <polygon points="16,1.5 26,8.4 26,15.4 6,15.4 6,8.4" />
+            <polygon points="16,1.5 6,8.4 10.6,10.6 16,6.2" fill="#FFFFFF" fill-opacity="0.32" />
+            <polygon points="16,1.5 16,6.2 21.4,10.6 26,8.4" fill="#000000" fill-opacity="0.16" />
+            <polygon points="26,8.4 21.4,10.6 21.4,15.4 26,15.4" fill="#000000" fill-opacity="0.28" />
+            <polygon points="16,6.2 21.4,10.6 21.4,15.4 16,15.4" fill="#000000" fill-opacity="0.12" />
+            <polyline points="10.6,15.4 10.6,10.6 16,6.2 21.4,10.6 21.4,15.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.6" />
           </g>
-          <g id="tri-bot" fill="#3C3252">
-            <polygon points="7,16.4 16,16.4 11.5,23.5" />
-            <polygon points="16,16.4 25,16.4 20.5,23.5" />
-            <polygon points="11.5,23.5 20.5,23.5 16,30.6" />
+          <g id="prism-bot" fill="#3C3252">
+            <polygon points="6,16.6 26,16.6 26,23.6 16,30.5 6,23.6" />
+            <polygon points="6,16.6 10.6,16.6 10.6,21.4 6,23.6" fill="#FFFFFF" fill-opacity="0.24" />
+            <polygon points="26,23.6 21.4,21.4 16,25.8 16,30.5" fill="#000000" fill-opacity="0.28" />
+            <polygon points="10.6,16.6 21.4,16.6 21.4,21.4 16,25.8 10.6,21.4" fill="#000000" fill-opacity="0.18" />
+            <polyline points="10.6,16.6 10.6,21.4 16,25.8 21.4,21.4 21.4,16.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="0.6" />
           </g>
         </svg>
         <div>
@@ -2041,7 +2049,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
                 <th>OKLCH (L% · C · H°)</th>
                 <th>WCAG / bg</th>
                 <th>WCAG / line</th>
-                <th>APCA |Lc|</th>
+                <th>OKLab |ΔL|</th>
               </tr>
             </thead>
             <tbody id="audit-tbody"></tbody>
@@ -2074,7 +2082,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
     </section>
 
     <footer class="foot">
-      <span>Every color synthesized in OKLCH &amp; verified against WCAG 2.1, APCA-W3, CIEDE2000 &amp; Machado et al. (2009) dichromacy matrices. Zero copyrighted game assets.</span>
+      <span>Every color synthesized in OKLCH &amp; verified against WCAG 2.1, OKLab |ΔL|, CIEDE2000 &amp; Machado et al. (2009) dichromacy matrices. Unofficial fan project — not affiliated with or endorsed by Nintendo. Zero copyrighted game logos or artwork.</span>
       <span id="footer-links"></span>
     </footer>
   </div>
@@ -2154,20 +2162,8 @@ function buildHtml({ dataset, mdsMeta, target }) {
         const l1 = relLum(h1), l2 = relLum(h2);
         return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       }
-      function apcaLc(txtHex, bgHex) {
-        const lin = (h) => hexToRgb(h).map((c) => Math.pow(c / 255, 2.4));
-        const yOf = ([r, g, b]) => {
-          const y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b;
-          return y > 0.022 ? y : y + Math.pow(0.022 - y, 1.414);
-        };
-        const yt = yOf(lin(txtHex)), yb = yOf(lin(bgHex));
-        if (Math.abs(yb - yt) < 0.0005) return 0;
-        if (yb > yt) {
-          const s = (Math.pow(yb, 0.56) - Math.pow(yt, 0.57)) * 1.14;
-          return s < 0.1 ? 0 : (s - 0.027) * 100;
-        }
-        const s = (Math.pow(yb, 0.65) - Math.pow(yt, 0.62)) * 1.14;
-        return s > -0.1 ? 0 : (s + 0.027) * 100;
+      function oklabDeltaL(txtHex, bgHex) {
+        return hexToOklch(bgHex).L - hexToOklch(txtHex).L;
       }
 
       // --- State ---
@@ -2696,11 +2692,11 @@ function buildHtml({ dataset, mdsMeta, target }) {
       } else {
         envWrap.innerHTML =
           '<button type="button" id="btn-share-url" title="Copy direct link to this theme">Share Link</button>' +
-          '<a class="btn-link" href="vscode:extension/idesofmerge.hylian-palette" title="Open extension in VS Code">Install in VS Code</a>' +
-          '<a class="btn-link" href="https://github.com/idesofmerge/hylian-palette" target="_blank" rel="noopener">GitHub ↗</a>';
+          '<a class="btn-link" href="https://github.com/IDEsOfMerge/hylian-palette/releases/latest" target="_blank" rel="noopener noreferrer" title="Download latest .vsix release from GitHub">Download .vsix ↗</a>' +
+          '<a class="btn-link" href="https://github.com/IDEsOfMerge/hylian-palette" target="_blank" rel="noopener noreferrer">GitHub ↗</a>';
         footLinks.innerHTML =
-          '<a href="https://github.com/idesofmerge/hylian-palette#color-science" target="_blank" rel="noopener">Color-Science Write-Up</a> · ' +
-          '<a href="https://github.com/idesofmerge/hylian-palette" target="_blank" rel="noopener">MIT License</a>';
+          '<a href="https://github.com/IDEsOfMerge/hylian-palette#color-science" target="_blank" rel="noopener noreferrer">Color-Science Write-Up</a> · ' +
+          '<a href="https://github.com/IDEsOfMerge/hylian-palette" target="_blank" rel="noopener noreferrer">MIT License</a>';
 
         document.getElementById('btn-share-url').addEventListener('click', () => {
           const url = window.location.href.split('#')[0] + buildShareHash();
@@ -2979,7 +2975,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
         card.appendChild(pre);
 
         const fgW = wcag(sim.fg, sim.bg).toFixed(2);
-        const fgLc = Math.abs(apcaLc(sim.fg, sim.bg)).toFixed(1);
+        const fgDeltaL = Math.abs(oklabDeltaL(sim.fg, sim.bg)).toFixed(3);
         const crit = computeMinCritDe(sim);
         const cvdText = th.slug === 'linksawakening-dark'
           ? 'DMG-01 Mono (' + crit.minCritDe.toFixed(1) + ')'
@@ -2992,7 +2988,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
         metrics.style.color = sim.fgSecondary;
         metrics.innerHTML =
           '<span>WCAG fg/bg <strong style="color:' + sim.fg + '">' + fgW + ':1</strong></span>' +
-          '<span>APCA |Lc| <strong style="color:' + sim.fg + '">' + fgLc + '</strong></span>' +
+          '<span>OKLab |ΔL| <strong style="color:' + sim.fg + '">' + fgDeltaL + '</strong></span>' +
           '<span style="color:' + sim.type + '">' + escHtml(cvdText) + '</span>';
         card.appendChild(metrics);
 
@@ -3801,9 +3797,9 @@ function buildHtml({ dataset, mdsMeta, target }) {
         document.documentElement.dataset.shellMode = th.mode;
         document.body.dataset.shellMode = th.mode;
 
-        // Mirrored Hyrule / Lorule Triforce brand mark reflects active pair's accents
-        document.getElementById('tri-top').setAttribute('fill', th.t.cur);
-        document.getElementById('tri-bot').setAttribute('fill', sib ? sib.t.status : th.t.status);
+        // Faceted Hyrule / Lorule geometric crystal prism brand mark reflects active pair's accents
+        document.getElementById('prism-top').setAttribute('fill', th.t.cur);
+        document.getElementById('prism-bot').setAttribute('fill', sib ? sib.t.status : th.t.status);
 
         document.getElementById('toggle-mode-label').textContent =
           th.mode === 'light' ? 'Switch to Dark' : 'Switch to Light';
@@ -3922,10 +3918,10 @@ function buildHtml({ dataset, mdsMeta, target }) {
         document.getElementById('wb-ansi-head').style.color = c.fgMuted;
 
         const fgW = wcag(c.fg, c.bg).toFixed(2);
-        const fgLc = Math.abs(apcaLc(c.fg, c.bg)).toFixed(1);
+        const fgDeltaL = Math.abs(oklabDeltaL(c.fg, c.bg)).toFixed(3);
         document.getElementById('wb-console-lines').innerHTML =
           '<div><span style="color:' + c.kw + ';font-weight:700">&gt;</span> <span style="color:' + c.fn + '">audit_palette</span><span style="color:' + c.fgPunct + '">(</span><span style="color:' + c.str + '">"' + escHtml(th.slug) + '"</span><span style="color:' + c.fgPunct + '">)</span></div>' +
-          '<div style="color:' + c.fgSecondary + ';margin-top:2px">✔ fg/bg = <span style="color:' + c.num + '">' + fgW + ':1</span> (APCA |Lc| <span style="color:' + c.num + '">' + fgLc + '</span>) · min critical pair ΔE*ab = <span style="color:' + c.type + '">' + minCritDe.toFixed(1) + '</span> (' + escHtml(minPairNames) + ')</div>';
+          '<div style="color:' + c.fgSecondary + ';margin-top:2px">✔ fg/bg = <span style="color:' + c.num + '">' + fgW + ':1</span> (OKLab |ΔL| <span style="color:' + c.num + '">' + fgDeltaL + '</span>) · min critical pair ΔE*ab = <span style="color:' + c.type + '">' + minCritDe.toFixed(1) + '</span> (' + escHtml(minPairNames) + ')</div>';
 
         const ansiOrder = [
           'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
@@ -3953,7 +3949,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
           th.slug === 'linksawakening-dark'
             ? '1993 DMG-01 Monochrome LCD Tribute'
             : 'Critical CVD min ΔE*ab: ' + minCritDe.toFixed(1);
-        document.getElementById('sb-contrast').textContent = 'WCAG ' + fgW + ':1 · |Lc| ' + fgLc;
+        document.getElementById('sb-contrast').textContent = 'WCAG ' + fgW + ':1 · |ΔL| ' + fgDeltaL;
         document.getElementById('sb-label').textContent = th.label;
 
         // Audit Table
@@ -3966,7 +3962,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
           const ok = hexToOklch(hex);
           const wBg = wcag(hex, c.bg);
           const wLine = wcag(hex, c.bgLine);
-          const lc = Math.abs(apcaLc(hex, c.bg));
+          const dl = Math.abs(oklabDeltaL(hex, c.bg));
           if (wBg < minRoleW) minRoleW = wBg;
           if (wBg >= 4.5) passCount++;
 
@@ -3979,7 +3975,7 @@ function buildHtml({ dataset, mdsMeta, target }) {
             '<td>' + (ok.L * 100).toFixed(1) + '% · ' + ok.C.toFixed(3) + ' · ' + ok.H.toFixed(0) + '°</td>' +
             '<td><strong>' + wBg.toFixed(2) + ':1</strong></td>' +
             '<td>' + wLine.toFixed(2) + ':1</td>' +
-            '<td>' + lc.toFixed(1) + '</td>';
+            '<td>' + dl.toFixed(3) + '</td>';
           tr.addEventListener('click', () => copyText(hex, 'Copied ' + roleLabel + ' (' + hex + ')'));
           tbody.appendChild(tr);
         });

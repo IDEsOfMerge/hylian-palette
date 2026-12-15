@@ -10,8 +10,9 @@
 //   4. Valid #RRGGBB / #RRGGBBAA hex syntax on every theme color key
 //   5. Every `positron*` color key drawn strictly from Positron's confirmed source
 //      list (src/vs/workbench/common/theme.ts on posit-dev/positron)
-//   6. Multi-gate colorimetric audit (WCAG 2.1, APCA, CIEDE2000, CVD) via color-science.js
-//   7. Existence of icon, walkthrough media, zero-CDN Explorer bundles, and non-empty site/og-preview.png
+//   6. Multi-gate colorimetric audit (WCAG 2.1, OKLab |ΔL|, CIEDE2000, CVD) via color-science.js
+//   7. Exact @vscode/vsce@4.1.1 TagsProcessor effective-tags cap (<= 30) & extensionKind check
+//   8. Existence of icon, walkthrough media, zero-CDN Explorer bundles, and non-empty site/og-preview.png
 // Run with: node scripts/validate.js
 
 const fs = require('fs');
@@ -24,6 +25,79 @@ const THEMES_DIR = path.join(ROOT_DIR, 'themes');
 const PACKAGE_JSON = path.join(ROOT_DIR, 'package.json');
 const META_JSON = path.join(ROOT_DIR, 'theme-metadata.json');
 const EXPECTED_THEME_COUNT = 36;
+const VSCE_MAX_EFFECTIVE_TAGS = 30;
+
+// Exact 36 description-matched keywords from @vscode/vsce@4.1.1 TagsProcessor.Keywords
+const VSCE_TAGS_PROCESSOR_KEYWORDS = {
+  git: ['git'],
+  npm: ['node'],
+  spell: ['markdown'],
+  bootstrap: ['bootstrap'],
+  lint: ['linters'],
+  linting: ['linters'],
+  react: ['javascript'],
+  js: ['javascript'],
+  node: ['javascript', 'node'],
+  'c++': ['c++'],
+  Cplusplus: ['c++'],
+  xml: ['xml'],
+  angular: ['javascript'],
+  jquery: ['javascript'],
+  php: ['php'],
+  python: ['python'],
+  latex: ['latex'],
+  ruby: ['ruby'],
+  java: ['java'],
+  erlang: ['erlang'],
+  sql: ['sql'],
+  nodejs: ['node'],
+  'c#': ['c#'],
+  css: ['css'],
+  javascript: ['javascript'],
+  ftp: ['ftp'],
+  haskell: ['haskell'],
+  unity: ['unity'],
+  terminal: ['terminal'],
+  powershell: ['powershell'],
+  laravel: ['laravel'],
+  meteor: ['meteor'],
+  emmet: ['emmet'],
+  eslint: ['linters'],
+  tfs: ['tfs'],
+  rust: ['rust'],
+};
+
+function computeEffectiveVsceTags(pkg) {
+  const keywords = Array.isArray(pkg.keywords) ? pkg.keywords : [];
+  const contributes = pkg.contributes || {};
+  const doesContribute = (...properties) => {
+    let obj = contributes;
+    for (const prop of properties) {
+      if (!obj) return false;
+      obj = obj[prop];
+    }
+    return Array.isArray(obj) && obj.length > 0;
+  };
+
+  const contributionTags = [
+    ...(doesContribute('themes') ? ['theme', 'color-theme'] : []),
+    ...(doesContribute('iconThemes') ? ['theme', 'icon-theme'] : []),
+    ...(doesContribute('productIconThemes') ? ['theme', 'product-icon-theme'] : []),
+    ...(doesContribute('snippets') ? ['snippet'] : []),
+    ...(doesContribute('keybindings') ? ['keybindings'] : []),
+    ...(doesContribute('debuggers') ? ['debuggers'] : []),
+    ...(doesContribute('jsonValidation') ? ['json'] : []),
+  ];
+
+  const description = typeof pkg.description === 'string' ? pkg.description : '';
+  const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const descriptionTags = Object.keys(VSCE_TAGS_PROCESSOR_KEYWORDS).reduce((acc, k) => {
+    const re = new RegExp(`\\b(?:${escapeRegExp(k)})(?!\\w)`, 'gi');
+    return re.test(description) ? acc.concat(VSCE_TAGS_PROCESSOR_KEYWORDS[k]) : acc;
+  }, []);
+
+  return [...new Set([...keywords, ...contributionTags, ...descriptionTags])].filter(Boolean);
+}
 
 const CONFIRMED_POSITRON_KEYS = new Set([
   'positronError.foreground', 'positronScrollBar.border',
@@ -336,6 +410,17 @@ function main() {
     }
   }
 
+  // Verify extensionKind & @vscode/vsce@4.1.1 TagsProcessor effective-tags cap (<= 30)
+  if (!Array.isArray(pkg.extensionKind) || !pkg.extensionKind.includes('ui') || !pkg.extensionKind.includes('workspace')) {
+    fail('package.json must define "extensionKind": ["ui", "workspace"]');
+  }
+  const effectiveTags = computeEffectiveVsceTags(pkg);
+  if (effectiveTags.length > VSCE_MAX_EFFECTIVE_TAGS) {
+    fail(
+      `package.json yields ${effectiveTags.length} effective vsce tags (max ${VSCE_MAX_EFFECTIVE_TAGS}): ${effectiveTags.join(', ')}`
+    );
+  }
+
   // Verify generated interactive Explorer bundles (GitHub Pages + VS Code Webview)
   const explorerTargets = [
     { rel: 'site/index.html', requirePlaceholders: false },
@@ -348,8 +433,12 @@ function main() {
       continue;
     }
     const html = fs.readFileSync(abs, 'utf8');
-    // Ensure 100% offline / zero-CDN compliance (no external script, stylesheet, or image URLs)
-    if (/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html)) {
+    // Ensure 100% offline / zero-CDN compliance (no external script, stylesheet, or image URLs;
+    // web target allows only the non-fetching SEO <link rel="canonical" ...> tag)
+    const htmlForExternalCheck = target.requirePlaceholders
+      ? html
+      : html.replace(/<link\s+rel=["']canonical["']\s+href=["']https:\/\/idesofmerge\.github\.io\/hylian-palette\/["']\s*\/?>/gi, '');
+    if (/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(htmlForExternalCheck)) {
       fail(`${target.rel}: contains external HTTP(S) script/stylesheet/image URL; Explorer must be 100% self-contained`);
     }
     if (target.requirePlaceholders && (!html.includes('{{CSP_META}}') || !html.includes('{{CSP_NONCE}}'))) {
@@ -374,7 +463,7 @@ function main() {
 
   if (process.exitCode !== 1) {
     console.log(
-      `OK: ${themeFiles.length} theme files valid, ${totalPositronKeys} positron* key usages verified, Explorer bundles verified, all WCAG/APCA/CIEDE2000/CVD gates clear.`
+      `OK: ${themeFiles.length} theme files valid, ${totalPositronKeys} positron* key usages verified, ${effectiveTags.length}/${VSCE_MAX_EFFECTIVE_TAGS} vsce tags, Explorer bundles verified, all WCAG/OKLab/CIEDE2000/CVD gates clear.`
     );
   }
 }

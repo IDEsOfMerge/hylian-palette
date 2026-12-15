@@ -183,7 +183,7 @@ describe('explorer: built HTML bundles & export formats', () => {
     'css',
   ];
 
-  it('site/index.html embeds MDS map, neighbor bar, all 8 export formats, OG card, and zero external URLs', () => {
+  it('site/index.html embeds MDS map, neighbor bar, all 8 export formats, OG/Twitter/canonical tags, disclaimer, and zero external assets', () => {
     const html = fs.readFileSync(path.join(ROOT_DIR, 'site', 'index.html'), 'utf8');
     const inlineScript = extractInlineScript(html);
     assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'site/index.html' }));
@@ -191,10 +191,19 @@ describe('explorer: built HTML bundles & export formats', () => {
     assert.ok(html.includes('data-target="web"'));
     assert.ok(html.includes('<meta http-equiv="Content-Security-Policy"'));
     assert.ok(html.includes("default-src 'none'"));
+    assert.ok(html.includes('<link rel="canonical" href="https://idesofmerge.github.io/hylian-palette/" />'));
     assert.ok(html.includes('property="og:title"'));
     assert.ok(html.includes('property="og:image"'));
     assert.ok(html.includes('name="twitter:card"'));
+    assert.ok(html.includes('name="twitter:title"'));
+    assert.ok(html.includes('name="twitter:description"'));
     assert.ok(html.includes('og-preview.png'));
+    assert.ok(html.includes('id="prism-top"') && html.includes('id="prism-bot"'));
+    assert.ok(html.includes('OKLab |ΔL|'));
+    assert.ok(html.includes('not affiliated with or endorsed by Nintendo'));
+    assert.ok(html.includes('https://github.com/IDEsOfMerge/hylian-palette/releases/latest'));
+    assert.equal(html.includes('vscode:extension/'), false);
+    assert.equal(/apca|sapc|\|lc\|/i.test(html), false);
 
     for (const hook of [
       'id="map-strip"',
@@ -215,7 +224,11 @@ describe('explorer: built HTML bundles & export formats', () => {
     for (const opt of EXPORT_OPTIONS) {
       assert.ok(html.includes(`value="${opt}"`), `site/index.html missing export option "${opt}"`);
     }
-    assert.equal(/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html), false);
+    const htmlWithoutCanonical = html.replace(
+      /<link\s+rel=["']canonical["']\s+href=["']https:\/\/idesofmerge\.github\.io\/hylian-palette\/["']\s*\/?>/gi,
+      ''
+    );
+    assert.equal(/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(htmlWithoutCanonical), false);
     assert.equal(html.includes('{{CSP_META}}'), false);
     assert.equal(html.includes('{{CSP_NONCE}}'), false);
 
@@ -249,6 +262,9 @@ describe('explorer: built HTML bundles & export formats', () => {
     assert.ok(html.includes('id="neighbor-bar"'));
     assert.ok(html.includes('id="mds-legend-key"'));
     assert.ok(html.includes('const MDS_META = '));
+    assert.ok(html.includes('id="prism-top"') && html.includes('id="prism-bot"'));
+    assert.ok(html.includes('OKLab |ΔL|'));
+    assert.equal(/apca|sapc|\|lc\|/i.test(html), false);
     for (const opt of EXPORT_OPTIONS) {
       assert.ok(html.includes(`value="${opt}"`), `assets/explorer/explorer.html missing export option "${opt}"`);
     }
@@ -259,6 +275,7 @@ describe('explorer: built HTML bundles & export formats', () => {
     assert.ok(html.includes('<script nonce="{{CSP_NONCE}}">'));
     assert.equal(html.includes('property="og:'), false);
     assert.equal(html.includes('name="twitter:'), false);
+    assert.equal(html.includes('rel="canonical"'), false);
     assert.ok(inlineScript.includes("msg.type === 'activeThemeChanged' && typeof msg.label === 'string'"));
     assert.match(
       inlineScript,

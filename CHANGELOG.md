@@ -2,6 +2,24 @@
 
 All notable changes to the "Hylian Palette" extension are documented here.
 
+## [1.1.1] — 2026-12-15
+
+### Added
+- **`THIRD_PARTY_NOTICES.md`**: documents the permissive/public-domain colorimetry references (**OKLab / OKLCH**, **WCAG 2.1**, **CIEDE2000**, and **Machado, Oliveira & Fernandes, 2009**) alongside an explicit non-affiliation notice, packaged inside the `.vsix`.
+- **`extensionKind: ["ui", "workspace"]`** in `package.json` for full Remote SSH / Dev Containers / WSL / Codespaces compatibility.
+- **Exact `@vscode/vsce@4.1.1` `TagsProcessor` validation** in `scripts/validate.js` (and CI `.vsix` manifest verification in `.github/workflows/build.yml`) enforcing the 30-tag Marketplace cap.
+- **SEO & social card completeness** in `scripts/generate-explorer.js`: added `<link rel="canonical">`, `twitter:title`, and `twitter:description` meta tags to `site/index.html`.
+- **`export-data` npm script** in `package.json` (`npm run export-data`).
+
+### Changed
+- **Pure Geometric Crystal Prism Motif (`scripts/generate-icon.py`, `scripts/generate-banner.py`, `scripts/generate-diagrams.py`, `scripts/generate-explorer.js`)**: replaced all 3-triangle Hyrule/Lorule silhouettes across `icon.png`, `site/icon.png`, `assets/banner/banner-{dark,light}.png`, `site/og-preview.png`, `assets/diagrams/release-timeline-{dark,light}.png`, and the Explorer inline SVG brand mark with a matching original 3D-beveled, split hexagonal emerald-gold-violet geometric crystal prism. Removed obsolete `analysis/generate-icon.R`.
+- **Pure-MIT Perceptual Lightness Metric (`scripts/color-science.js`, `scripts/generate-themes.js`, `scripts/generate-explorer.js`, `scripts/export-color-data.js`, `scripts/validate.js`, `test/*.test.js`)**: replaced the legacy spatial-contrast formula with Björn Ottosson's MIT/public-domain signed **OKLab `|ΔL|`** (`L_bg − L_fg`, enforcing `|ΔL| ≥ 0.62` on all 35 polychromatic themes and `≥ 0.45` on `linksawakening-dark`), exported `oklab_dl` in `analysis/data/colors.csv`, and refreshed build-pipeline diagrams, showcase GIF, walkthrough, and docs. All 36 theme palette hex colors remain 100% unchanged.
+- **Marketplace Metadata, Disclaimers & Install CTAs (`package.json`, `README.md`, `scripts/generate-explorer.js`)**: updated `displayName` to `"Hylian Palette — Unofficial Fan Themes"`, added explicit non-affiliation notices in `package.json` and the Explorer footer, normalized repository/issue URLs to `IDEsOfMerge`, converted all 6 `<picture><source srcset="...">` paths in `README.md` to absolute `raw.githubusercontent.com` URLs so Marketplace/Open VSX render Dark/Light visuals reliably, and pointed README & Explorer install CTAs to GitHub Releases (`hylian-palette-1.1.1.vsix`) with Marketplace / Open VSX marked *(Coming Soon)*.
+- **CI Supply-Chain Hardening (`.github/workflows/{build,release,publish,pages}.yml`)**: pinned all GitHub Actions to full commit SHAs, pinned `@vscode/vsce@4.1.1` and `ovsx@1.5.0`, added explicit `permissions: { contents: read }` to `build.yml`, and updated the stale private-repo Pages notice in `pages.yml`.
+
+### Removed
+- Removed obsolete `analysis/generate-icon.R` and `.agents/**` entry from `.vscodeignore`.
+
 ## [1.1.0] — 2026-11-21
 
 ### Added

@@ -2,9 +2,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner/banner-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner/banner-light.png">
-  <img alt="Hylian Palette — 40th Anniversary Tribute (1986–2026) · Hyrule &amp; Lorule · 18 Mainline Zelda Games · 36 Light &amp; Dark Themes · VS Code / Positron · OKLCH Colorimetry · 100% WCAG AA · APCA-W3 · CIEDE2000 · CVD Safe" src="assets/banner/banner-dark.png" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/banner/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/banner/banner-light.png">
+  <img alt="Hylian Palette — 40th Anniversary Tribute (1986–2026) · Hyrule &amp; Lorule · 18 Mainline Zelda Games · 36 Light &amp; Dark Themes · VS Code / Positron · OKLCH Colorimetry · 100% WCAG AA · OKLab |ΔL| · CIEDE2000 · CVD Safe" src="assets/banner/banner-dark.png" width="900">
 </picture>
 
 # Hylian Palette
@@ -16,12 +16,12 @@
 
 ![40th anniversary](https://img.shields.io/badge/40th_anniversary-1986%E2%80%932026-C9A227?style=flat-square)
 [![explorer](https://img.shields.io/badge/live_explorer-interactive_workbench-B08515?style=flat-square)](https://idesofmerge.github.io/hylian-palette/)
-[![build](https://github.com/idesofmerge/hylian-palette/actions/workflows/build.yml/badge.svg)](https://github.com/idesofmerge/hylian-palette/actions/workflows/build.yml)
-![version](https://img.shields.io/badge/version-1.1.0-264EB5?style=flat-square)
+[![build](https://github.com/IDEsOfMerge/hylian-palette/actions/workflows/build.yml/badge.svg)](https://github.com/IDEsOfMerge/hylian-palette/actions/workflows/build.yml)
+![version](https://img.shields.io/badge/version-1.1.1-264EB5?style=flat-square)
 ![themes](https://img.shields.io/badge/themes-36-7209B7?style=flat-square)
 ![games](https://img.shields.io/badge/games-18-00A896?style=flat-square)
 ![contrast](https://img.shields.io/badge/WCAG_AA-100%25_(720%2F720)-2A5F25?style=flat-square)
-![perceptual](https://img.shields.io/badge/OKLCH_%C2%B7_APCA_%C2%B7_CIEDE2000-verified-1B5EA8?style=flat-square)
+![perceptual](https://img.shields.io/badge/OKLCH_%C2%B7_OKLab_%7C%CE%94L%7C_%C2%B7_CIEDE2000-verified-1B5EA8?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
 **[Launch the Live Interactive Workbench & Colorimetry Explorer ↗](https://idesofmerge.github.io/hylian-palette/)**
@@ -42,15 +42,15 @@ Every pair in **Hylian Palette** is individually authored from its game's actual
 - **Twilight Princess Dark** desaturates its entire Twilight Realm syntax envelope into muted sage, dusk slate, and glowing cyan runes so Midna's `#FF781F` flame-orange cursor stands out exactly as she does on screen.
 - **Link's Awakening Dark** honors the 1993 DMG-01 Game Boy's iconic 4-shade olive-green reflective LCD (`#0F380F`–`#9BBC0F`) with a perceptually monotonic OKLCH lightness ramp that still clears WCAG AA across every role.
 
-Every palette is synthesized and verified in **OKLCH** perceptual color space against **WCAG 2.1**, **APCA-W3**, **CIEDE2000** (ΔE₀₀), and **Machado et al. (2009)** dichromacy simulation. Design inspiration comes strictly from **color language and atmosphere** — no game artwork, logos, sprites, or copyrighted assets are included or referenced anywhere in this repository.
+Every palette is synthesized and verified in **OKLCH** perceptual color space against **WCAG 2.1**, **OKLab `|ΔL|`**, **CIEDE2000** (ΔE₀₀), and **Machado et al. (2009)** dichromacy simulation. Design inspiration comes strictly from **color language and atmosphere** — no game artwork, logos, sprites, or copyrighted assets are included or referenced anywhere in this repository.
 
 Named "Hylian" rather than "Hyrule" on purpose: several of these games aren't set in Hyrule at all (Termina, Koholint, Holodrum, Labrynna, the Great Sea, Lorule, the Still World). "Hylian" — the heritage, shield crest, and script that thread through every era — is the one name that spans the whole series.
 
 ## The 18 games, by release date
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/release-timeline-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/release-timeline-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/diagrams/release-timeline-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/diagrams/release-timeline-light.png">
   <img alt="The Legend of Zelda — 18 Mainline Games by Release Date (1986–2024) across 5 hardware eras: 8-bit &amp; 16-bit (1986 The Legend of Zelda, 1987 Zelda II, 1991 A Link to the Past), Handheld (1993 Link's Awakening, 2001 Oracle of Seasons &amp; Oracle of Ages, 2004 The Minish Cap), N64 &amp; GameCube (1998 Ocarina of Time, 2000 Majora's Mask, 2002 The Wind Waker, 2006 Twilight Princess), Nintendo DS (2007 Phantom Hourglass, 2009 Spirit Tracks), and Modern (2011 Skyward Sword, 2013 A Link Between Worlds, 2017 Breath of the Wild, 2023 Tears of the Kingdom, 2024 Echoes of Wisdom)" src="assets/diagrams/release-timeline-dark.png" width="900">
 </picture>
 
@@ -170,9 +170,21 @@ Each swatch strip reads left to right: **background · keywords · strings · fu
 
 </details>
 
-## Installing from the Marketplace or Open VSX
+## Installing
 
-Search for **Hylian Palette** in the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`) in VS Code, Positron, or any VS Code-compatible editor, or install from the command line:
+### Direct download from GitHub Releases (recommended)
+
+Download `hylian-palette-1.1.1.vsix` from the **[latest GitHub Release](https://github.com/IDEsOfMerge/hylian-palette/releases/latest)** and install via the command line (or via **Extensions: Install from VSIX…** in the Command Palette):
+
+```sh
+code --install-extension hylian-palette-1.1.1.vsix
+# or in Positron:
+positron --install-extension hylian-palette-1.1.1.vsix
+```
+
+### VS Code Marketplace & Open VSX *(Coming Soon)*
+
+Marketplace and Open VSX publishing (`idesofmerge.hylian-palette`) is coming soon. Once published, you will also be able to search for **Hylian Palette** in the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`) or run:
 
 ```sh
 code --install-extension idesofmerge.hylian-palette
@@ -185,10 +197,10 @@ positron --install-extension idesofmerge.hylian-palette
 From this repository root:
 
 ```sh
-npx --yes @vscode/vsce package
-code --install-extension hylian-palette-1.1.0.vsix
+npx --yes @vscode/vsce@4.1.1 package
+code --install-extension hylian-palette-1.1.1.vsix
 # or in Positron:
-positron --install-extension hylian-palette-1.1.0.vsix
+positron --install-extension hylian-palette-1.1.1.vsix
 ```
 
 Or launch an Extension Development Host without packaging:
@@ -200,7 +212,7 @@ code --extensionDevelopmentPath="<full path to this folder>"
 
 ## Selecting & previewing themes
 
-- **Hylian Palette: Open Palette & Colorimetry Explorer** (Command Palette or Welcome walkthrough): opens a 100% offline interactive workbench & colorimetry studio directly inside VS Code / Positron — filter all 18 games by title, Zelda timeline branch (`All · Unified · Child · Adult · Downfall · Era of the Wilds`), release year, hardware era, or fan abbreviation (`/`), open the **Interactive Perceptual Similarity Map** (`M`) to explore all themes in 2D CIEDE2000 MDS space with live `ΔE₀₀` distance inspection and **Theme Swatch / Hardware Era / Timeline Branch** coloring, hop directly between **Nearest Chromatic Neighbors** (`ΔE₀₀`) chips, launch **Side-by-Side Compare** (`C`) with dual OKLab chromaticity polygons and Swap A ↔ B, preview R / Python / TypeScript / Quarto+SQL buffers, inspect live OKLCH / WCAG 2.1 / APCA readouts, simulate Protanopia / Deuteranopia / Tritanopia in real time, export palettes for **VS Code**, **Ghostty**, **WezTerm**, **Alacritty**, **Windows Terminal**, **Kitty**, **iTerm2**, or **CSS variables**, copy stateful shareable URL hash permalinks, and click **Apply to Workbench** (or toggle **Live-sync IDE**) to switch your editor theme on the fly. The exact same explorer is also hosted on the web via **[GitHub Pages](https://idesofmerge.github.io/hylian-palette/)**.
+- **Hylian Palette: Open Palette & Colorimetry Explorer** (Command Palette or Welcome walkthrough): opens a 100% offline interactive workbench & colorimetry studio directly inside VS Code / Positron — filter all 18 games by title, Zelda timeline branch (`All · Unified · Child · Adult · Downfall · Era of the Wilds`), release year, hardware era, or fan abbreviation (`/`), open the **Interactive Perceptual Similarity Map** (`M`) to explore all themes in 2D CIEDE2000 MDS space with live `ΔE₀₀` distance inspection and **Theme Swatch / Hardware Era / Timeline Branch** coloring, hop directly between **Nearest Chromatic Neighbors** (`ΔE₀₀`) chips, launch **Side-by-Side Compare** (`C`) with dual OKLab chromaticity polygons and Swap A ↔ B, preview R / Python / TypeScript / Quarto+SQL buffers, inspect live OKLCH / WCAG 2.1 / OKLab `|ΔL|` readouts, simulate Protanopia / Deuteranopia / Tritanopia in real time, export palettes for **VS Code**, **Ghostty**, **WezTerm**, **Alacritty**, **Windows Terminal**, **Kitty**, **iTerm2**, or **CSS variables**, copy stateful shareable URL hash permalinks, and click **Apply to Workbench** (or toggle **Live-sync IDE**) to switch your editor theme on the fly. The exact same explorer is also hosted on the web via **[GitHub Pages](https://idesofmerge.github.io/hylian-palette/)**.
 - **Hylian Palette: Pick Zelda Theme** (Command Palette or click the active theme badge in the bottom-right status bar): opens a release-ordered quick-pick grouped by all 18 games (searchable by game, hardware era, timeline branch, or release year) with **live theme preview** as you arrow up/down, subtitle lore notes on every entry, an `Active` indicator on your current theme, and clean `Esc` rollback if you cancel.
 - **Hylian Palette: Pick Similar Theme (CIEDE2000)**: opens a live-preview quick-pick showing your active theme's nearest chromatic siblings sorted by exact `ΔE₀₀`, its paired Light/Dark variant, and its farthest polychromatic contrast theme (with `Esc` rollback).
 - **Preferences: Color Theme** (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`): standard alphabetical VS Code / Positron picker across all 36 themes.
@@ -216,20 +228,21 @@ Run **Hylian Palette: Toggle Theme** from the Command Palette or press `Ctrl+K C
 ## How the themes are built
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/build-pipeline-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/build-pipeline-light.png">
-  <img alt="Hylian Palette Build, Colorimetry &amp; Validation Pipeline: palettes/*.js (36 bespoke game palettes) and shared scripts/color-science.js (OKLCH, WCAG, APCA, CIEDE2000, Machado CVD) feed scripts/generate-themes.js and scripts/generate-explorer.js to emit theme-metadata.json, package.json, themes/*.json, site/index.html, and assets/explorer/explorer.html; theme-metadata.json is read at runtime by extension.js, while scripts/validate.js and 60 unit tests audit 720/720 WCAG AA + APCA-W3, CIEDE2000 + Machado CVD, zero-CDN Explorer CSP, and 5,472 verified Positron keys so CI and vsce package succeed" src="assets/diagrams/build-pipeline-dark.png" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/diagrams/build-pipeline-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/hylian-palette/main/assets/diagrams/build-pipeline-light.png">
+  <img alt="Hylian Palette Build, Colorimetry &amp; Validation Pipeline: palettes/*.js (36 bespoke game palettes) and shared scripts/color-science.js (OKLCH, WCAG, OKLab |ΔL|, CIEDE2000, Machado CVD) feed scripts/generate-themes.js and scripts/generate-explorer.js to emit theme-metadata.json, package.json, themes/*.json, site/index.html, and assets/explorer/explorer.html; theme-metadata.json is read at runtime by extension.js, while scripts/validate.js and 60 unit tests audit 720/720 WCAG AA + OKLab |ΔL|, CIEDE2000 + Machado CVD, zero-CDN Explorer CSP, and 5,472 verified Positron keys so CI and vsce package succeed" src="assets/diagrams/build-pipeline-dark.png" width="900">
 </picture>
 
 Hand-authoring **447** workbench keys (including Command Center, AI Chat/Inline Chat, Test Explorer, Terminal Sticky Scroll, and **152** confirmed `positron*` keys — **5,472** verified usages total) alongside TextMate and semantic-token scopes across 36 themes doesn't scale by hand, so `scripts/generate-themes.js` expands each game's ~45-token story palette (`palettes/*.js`) using OKLCH perceptual mixing, `scripts/generate-explorer.js` compiles the self-contained GitHub Pages (`site/index.html`) and VS Code Webview (`assets/explorer/explorer.html`) interactive explorers from those same modules, and `scripts/validate.js` + `test/*.test.js` enforce multi-gate colorimetric, zero-CDN CSP, and unit-test verification on every build (see [CONTRIBUTING.md](CONTRIBUTING.md) for details):
 
 ```sh
 npm run build                            # regenerate themes/*.json, package.json, theme-metadata.json & Explorer bundles
-npm run validate                         # audit all 36 themes, Explorer CSP & Positron key provenance
+npm run export-data                      # export 540 token rows (OKLCH + WCAG + OKLab ΔL) to analysis/data/colors.csv
+npm run validate                         # audit all 36 themes, Explorer CSP, vsce tags & Positron key provenance
 npm test                                 # run 60 zero-dependency unit tests (node --test test/*.test.js)
 npm run swatches                         # regenerate 345 local swatch PNGs in assets/swatches/
 npm run package                          # package lightweight .vsix (README-only media excluded)
-python3 scripts/generate-icon.py         # regenerate 4x supersampled mirrored Hyrule/Lorule icon
+python3 scripts/generate-icon.py         # regenerate 4x supersampled faceted Hyrule/Lorule crystal prism icon
 python3 scripts/generate-banner.py       # regenerate Dark/Light 2x Retina README banners
 python3 scripts/generate-diagrams.py     # regenerate Dark/Light 2x Retina timeline & pipeline diagrams
 python3 scripts/generate-showcase-gif.py # regenerate animated VS Code / Positron IDE showcase GIF
@@ -240,18 +253,18 @@ python3 scripts/generate-showcase-gif.py # regenerate animated VS Code / Positro
 Every single theme must clear strict automated perceptual gates before `generate-themes.js` or `validate.js` will succeed:
 
 - **100% WCAG 2.1 AA compliance (`720 / 720` foreground & syntax tokens)**: all 20 foreground/syntax tokens in all 36 themes clear **≥ 4.5:1** on `editor.background` (actual range across the family: **`4.62:1` to `15.35:1`**) and **≥ 3.8:1** on `editor.lineHighlightBackground`.
-- **APCA-W3 spatial contrast**: primary body text (`fg` on `bg`) achieves **`|Lc| = 79.4` to `93.7`** (`12.68:1`–`14.36:1` WCAG) across all 35 polychromatic themes, tuned to prevent halation on dark OLED displays while keeping warm paper-like light themes crisp and glare-free.
+- **OKLab perceptual lightness separation (`|ΔL|`)**: primary body text (`fg` on `bg`) achieves **`|ΔL| = 0.680` to `0.717`** (`12.68:1`–`14.36:1` WCAG; threshold `≥ 0.62`) across all 35 polychromatic themes (`0.554` on `linksawakening-dark`, threshold `≥ 0.45`), tuned to prevent halation on dark OLED displays while keeping warm paper-like light themes crisp and glare-free.
 - **Figure–ground hierarchy**: comments (`fgComment`) clear AA comfortably (`4.77:1`–`5.95:1`) while remaining perceptually subordinate to active code tokens so documentation never competes with control flow.
 - **576 / 576 ANSI terminal tokens verified**: all 16 ANSI colors in every integrated terminal / Positron console clear contrast gates while preserving canonical terminal hue bands (so red errors stay red and green diffs stay green even when a theme's syntax keywords are gold or indigo).
 
-| Representative Theme | Editor `fg` / `bg` (WCAG) | Editor `fg` / `bg` (`|Lc|` APCA) | Comment / `bg` | Tightest foreground/syntax role / `bg` |
+| Representative Theme | Editor `fg` / `bg` (WCAG) | Editor `fg` / `bg` (OKLab `|ΔL|`) | Comment / `bg` | Tightest foreground/syntax role / `bg` |
 |---|---|---|---|---|
-| **Echoes of Wisdom Light** | `14.36:1` | `93.7` | `5.90:1` | `4.68:1` |
-| **Wind Waker Light** | `13.96:1` | `92.5` | `5.95:1` | `4.70:1` |
-| **Tears of the Kingdom Dark** | `13.33:1` | `80.9` | `5.89:1` | `4.64:1` |
-| **Majora's Mask Dark** | `13.21:1` | `80.0` | `5.89:1` | `5.05:1` |
-| **Twilight Princess Dark** *(muted Twilight Realm)* | `12.79:1` | `79.8` | `5.94:1` | `4.70:1` |
-| **Link's Awakening Dark** *(1993 DMG-01 LCD ramp)* | `8.74:1` | `74.2` | `4.77:1` | `4.66:1` |
+| **Echoes of Wisdom Light** | `14.36:1` | `0.712` | `5.90:1` | `4.68:1` |
+| **Wind Waker Light** | `13.96:1` | `0.706` | `5.95:1` | `4.70:1` |
+| **Tears of the Kingdom Dark** | `13.33:1` | `0.717` | `5.89:1` | `4.64:1` |
+| **Majora's Mask Dark** | `13.21:1` | `0.716` | `5.89:1` | `5.05:1` |
+| **Twilight Princess Dark** *(muted Twilight Realm)* | `12.79:1` | `0.696` | `5.94:1` | `4.70:1` |
+| **Link's Awakening Dark** *(1993 DMG-01 LCD ramp)* | `8.74:1` | `0.554` | `4.77:1` | `4.66:1` |
 
 ## Color science
 
@@ -295,7 +308,7 @@ Across all **2,808 role-pairs** (`36 themes × 78 pairs`) and **756 critical adj
 - **Link's Awakening Dark (monochrome hardware tribute)**: accounts for the only **3** critical pairs below `10 ΔE*ab` in the entire 36-theme family (`accentStorage`/`colorError` at `2.04`, `accentKeyword`/`accentType` at `7.63`, and `accentKeyword`/`accentStorage` at `9.67`), preserved intentionally as a documented, faithful tribute to the 1993 Game Boy's single-hue olive LCD ramp while still clearing WCAG AA (`4.66:1`–`8.74:1`) on every token.
 
 ```sh
-node scripts/export-color-data.js                  # export 540 token rows (OKLCH + WCAG + APCA) to analysis/data/colors.csv
+node scripts/export-color-data.js                  # export 540 token rows (OKLCH + WCAG + OKLab ΔL) to analysis/data/colors.csv
 python3 scripts/generate-color-science-assets.py   # regenerate all high-DPI PNG plots, audit CSVs & metro map
 # Pure-R analytical scripts are also included:
 Rscript --vanilla analysis/color_science.R
@@ -312,4 +325,4 @@ Rscript --vanilla analysis/timeline_metro.R
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

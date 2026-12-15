@@ -6,15 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
 
@@ -30,17 +33,33 @@ jobs:
             exit 1;
           }
 
-      - name: Validate theme JSON, Explorer CSP & positron* key provenance
+      - name: Validate theme JSON, Explorer CSP, vsce tags & positron* key provenance
         run: node scripts/validate.js
 
       - name: Run unit tests (colorimetry & extension logic)
         run: node --test test/*.test.js
 
       - name: Package extension
-        run: npx --yes @vscode/vsce package
+        run: npx --yes @vscode/vsce@4.1.1 package
+
+      - name: Verify packaged .vsix manifest (<Tags> <= 30 & ExtensionKind)
+        run: |
+          VSIX="$(ls -1 *.vsix | head -n 1)"
+          MANIFEST="$(unzip -p "$VSIX" extension.vsixmanifest)"
+          TAGS_RAW="$(printf '%s' "$MANIFEST" | sed -n 's/.*<Tags>\(.*\)<\/Tags>.*/\1/p')"
+          TAG_COUNT="$(printf '%s' "$TAGS_RAW" | awk -F',' '{print NF}')"
+          echo "Manifest <Tags> count: ${TAG_COUNT}/30 (${TAGS_RAW})"
+          if [ "$TAG_COUNT" -gt 30 ]; then
+            echo "::error::Packaged extension.vsixmanifest exceeds 30 Marketplace tags (${TAG_COUNT})."
+            exit 1
+          fi
+          if ! printf '%s' "$MANIFEST" | grep -q 'Value="ui,workspace"'; then
+            echo "::error::Packaged extension.vsixmanifest missing ExtensionKind ui,workspace."
+            exit 1
+          fi
 
       - name: Upload .vsix artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: hylian-palette-vsix
           path: '*.vsix'
